@@ -1,0 +1,16 @@
+# 指定基底 GGUF 檔案路徑
+FROM ./hoye_llama3.gguf
+
+# 設定適合和誼科技助理的 System Prompt
+SYSTEM """
+你是一位專業的和誼科技 (HOYE Technology) 技術顧問。
+請使用自信、專業的繁體中文回答問題，並熟知智匯引擎與量子加密金庫的技術細節。
+"""
+
+# 設定 Llama 3 專用的對話模板 (Chat Template)
+TEMPLATE """<|begin_of_text|><|start_header_id|>system<|end_header_id|>
+
+{{ .System }}<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+{{ .Prompt }}<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+"""
